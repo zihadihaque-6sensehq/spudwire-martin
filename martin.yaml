@@ -1,0 +1,57 @@
+# Martin Tile Server Configuration
+# Docs: https://maplibre.org/martin/
+
+postgres:
+  # Required in runtime environment/.env (no insecure fallback defaults).
+  connection_string: ${MARTIN_DATABASE_URL}
+  pool_size: 20
+
+  tables:
+    oklahoma_wells_filtered:
+      schema: public
+      table: mv_wells_master
+      srid: 4326
+      geometry_column: geom
+      geometry_type: POINT
+      properties:
+        API: text
+        WELL_NAME: text
+        OPERATOR: text
+        WELLSTATUS: text
+        WELLTYPE: text
+        COUNTY: text
+        SECTION: text
+        TOWNSHIP: text
+        RANGE: text
+        str: text
+        measured_depth: text
+        tvd: text
+        original_operator: text
+        lease_name: text
+        formation: text
+        spud_date: text
+        first_completion_date: text
+        last_completion_date: text
+        first_prod_date: text
+        first_permit_date: text
+        last_permit_date: text
+        plug_date: text
+        last_prod_date: date
+        land_grid: text
+        cumulative_oil_bbl: numeric
+        cumulative_gas_mcf: numeric
+        first_oil_date: date
+        first_gas_date: date
+        last_oil_date: date
+        last_gas_date: date
+        avg_monthly_oil_bbl: numeric
+        avg_monthly_gas_mcf: numeric
+
+  functions:
+    oklahoma_wells_mvt:
+      schema: public
+      function: oklahoma_wells_mvt
+
+  auto_publish:
+    tables: false
+    functions: false
