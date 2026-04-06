@@ -1,0 +1,42 @@
+# Martin tile source for PLSS land polygons (QGIS_DB / public.plssintersected).
+# Served by the martin-lands container (port 3002). Uses the same env var name
+# as the entrypoint: MARTIN_DATABASE_URL (set from MARTIN_LANDS_DATABASE_URL in compose).
+#
+# Docs: https://maplibre.org/martin/
+postgres:
+  # Required in runtime environment/.env (set by compose from MARTIN_LANDS_DATABASE_URL).
+  connection_string: ${MARTIN_DATABASE_URL}
+  pool_size: 20
+
+  tables:
+    plss_lands:
+      schema: public
+      table: plssintersected
+      srid: 3857
+      geometry_column: geom
+      geometry_type: MULTIPOLYGON
+      # ~27M rows: avoid hammering the DB at world zoom; tune as needed.
+      min_zoom: 8
+      max_zoom: 22
+      properties:
+        gid: int
+        plssid: text
+        stateabbr: text
+        prinmer: text
+        twnshpno: text
+        twnshpdir: text
+        rangeno: text
+        rangedir: text
+        frstdivtxt: text
+        frstdivno: text
+        frstdivlab: text
+        secdivtxt: text
+        secdivno: text
+        secdivlab: text
+        sourceref: text
+        gisacre: float
+        recrdareano: float
+
+  auto_publish:
+    tables: false
+    functions: false
